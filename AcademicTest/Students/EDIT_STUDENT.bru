@@ -1,0 +1,23 @@
+meta {
+  name: EDIT_STUDENT
+  type: http
+  seq: 6
+}
+
+patch {
+  url: http://localhost:3000/api/students/da566d69-ef79-4b99-bc85-1e35167eaddd
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstName":"Probando",
+    "email":"patch@gmail.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

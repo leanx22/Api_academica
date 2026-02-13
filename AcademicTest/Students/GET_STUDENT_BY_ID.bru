@@ -1,0 +1,16 @@
+meta {
+  name: GET_STUDENT_BY_ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/api/students/da566d69-ef79-4b99-bc85-1e35167eaddd
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

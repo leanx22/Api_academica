@@ -1,0 +1,16 @@
+meta {
+  name: DELETE_BY_ID
+  type: http
+  seq: 4
+}
+
+delete {
+  url: http://localhost:3000/api/students/bf8e57ca-614c-4406-84fe-63042d232c49
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

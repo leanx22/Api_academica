@@ -1,0 +1,78 @@
+package com.leandro.academic.student.controller;
+
+import com.leandro.academic.shared.model.ResponseWrapper;
+import com.leandro.academic.student.dto.StudentCreateDTO;
+import com.leandro.academic.student.dto.StudentPatchDTO;
+import com.leandro.academic.student.dto.StudentResponseDTO;
+import com.leandro.academic.student.service.StudentService;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/students")
+public class StudentController {
+
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
+    @GetMapping
+    public ResponseEntity<ResponseWrapper<Page<StudentResponseDTO>>> findAll(
+            @RequestParam(defaultValue="0") int page,
+            @RequestParam(defaultValue="10") int size
+    ){
+        Page<StudentResponseDTO> result = this.studentService.findAll(page, size);
+        return new ResponseWrapper<>(result, true, "Students retrieved successfully").createResponse();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ResponseWrapper<StudentResponseDTO>> findById(@PathVariable UUID id){
+        StudentResponseDTO result = this.studentService.findById(id);
+        return new ResponseWrapper<>(result, true, "Student retrieved successfully").createResponse();
+    }
+
+    @PostMapping
+    public ResponseEntity<ResponseWrapper<StudentResponseDTO>> create(@Valid @RequestBody StudentCreateDTO createDTO){
+        return new ResponseWrapper<>(
+                this.studentService.create(createDTO),
+                true,
+                "Student created successfully")
+                .createResponse(HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ResponseWrapper<StudentResponseDTO>> patch(
+            @PathVariable UUID id,
+            @Valid @RequestBody StudentPatchDTO patchDTO
+    ){
+        return new ResponseWrapper<>(
+                this.studentService.patch(id, patchDTO),
+                true,
+                "Student updated sucessfully").createResponse();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ResponseWrapper<StudentResponseDTO>> put(
+            @PathVariable UUID id,
+            @Valid @RequestBody StudentCreateDTO dto){
+        return new ResponseWrapper<>(
+                this.studentService.put(id, dto),
+                true,
+                "Student updated successfully"
+        ).createResponse();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id){
+        this.studentService.delete(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+}

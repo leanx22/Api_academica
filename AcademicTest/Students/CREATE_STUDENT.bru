@@ -1,0 +1,25 @@
+meta {
+  name: CREATE_STUDENT
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/api/students
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstName":"Estudiante 2",
+    "lastName":"Estudiantoso 2",
+    "email":"estudiante2@gmail.com",
+    "dni":"33227137"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
