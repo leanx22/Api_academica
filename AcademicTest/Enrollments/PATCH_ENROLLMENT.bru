@@ -1,0 +1,23 @@
+meta {
+  name: PATCH_ENROLLMENT
+  type: http
+  seq: 4
+}
+
+patch {
+  url: http://localhost:3000/api/enrollments/836d43eb-56de-44f6-8861-cfc912f9f668
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "grade":8.25,
+    "status":"sas"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

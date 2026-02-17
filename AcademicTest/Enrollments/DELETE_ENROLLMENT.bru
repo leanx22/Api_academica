@@ -1,0 +1,23 @@
+meta {
+  name: DELETE_ENROLLMENT
+  type: http
+  seq: 3
+}
+
+delete {
+  url: http://localhost:3000/api/enrollments/0c98b1b2-9265-4dd8-9552-382ae9fbb9d2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "studentId":"ef9d8dda-ffab-4fc9-9089-43a88ad311f6",
+    "courseId":"1"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
