@@ -70,9 +70,13 @@ public class StudentController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable UUID id){
+    public ResponseEntity<ResponseWrapper<Void>> delete(@PathVariable UUID id){
         this.studentService.delete(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        return new ResponseWrapper<Void>(
+                null,
+                true,
+                "Student deleted successfully"
+        ).createResponse(HttpStatus.OK);
     }
 
 }
