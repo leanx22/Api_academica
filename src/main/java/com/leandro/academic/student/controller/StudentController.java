@@ -1,5 +1,6 @@
 package com.leandro.academic.student.controller;
 
+import com.leandro.academic.cloud.service.StorageService;
 import com.leandro.academic.shared.model.ResponseWrapper;
 import com.leandro.academic.student.dto.StudentCreateDTO;
 import com.leandro.academic.student.dto.StudentPatchDTO;
@@ -10,7 +11,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -18,9 +22,11 @@ import java.util.UUID;
 public class StudentController {
 
     private final StudentService studentService;
+    private final StorageService storageService;
 
-    public StudentController(StudentService studentService) {
+    public StudentController(StudentService studentService,  StorageService storageService) {
         this.studentService = studentService;
+        this.storageService = storageService;
     }
 
     @GetMapping
@@ -36,6 +42,17 @@ public class StudentController {
     public ResponseEntity<ResponseWrapper<StudentResponseDTO>> findById(@PathVariable UUID id){
         StudentResponseDTO result = this.studentService.findById(id);
         return new ResponseWrapper<>(result, true, "Student retrieved successfully").createResponse();
+    }
+
+    @PostMapping("/{id}/photo")
+    public ResponseEntity<Map<String,String>> uploadPhoto(
+            @PathVariable UUID id,
+            @RequestParam("file") MultipartFile file) throws IOException {
+        String url = storageService.upload(file);
+        return ResponseEntity.ok(Map.of(
+                "url", url,
+                "message", "Image uploaded successfully"
+        ));
     }
 
     @PostMapping

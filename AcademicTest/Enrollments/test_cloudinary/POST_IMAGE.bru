@@ -1,0 +1,20 @@
+meta {
+  name: POST_IMAGE
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/api/students/ef9d8dda-ffab-4fc9-9089-43a88ad311f6/photo
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  file: @file(/home/lean/Imágenes/PfP/ilya-kuvshinov-bayo2.jpg)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
